@@ -1,0 +1,27 @@
+services:
+  # 1. מסד הנתונים של אפליקציית Forget-me-not (PostgreSQL)
+  postgres_db:
+    image: postgres:15
+    container_name: forget_me_not_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: noa_admin
+      POSTGRES_PASSWORD: my_secret_password
+      POSTGRES_DB: forget_me_not_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. סביבת ה-PySpark המעודכנת והיציבה למק
+  pyspark_env:
+    image: apache/spark:3.5.0
+    container_name: forget_me_not_pyspark
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/opt/spark/work
+    command: tail -f /dev/null
+
+volumes:
+  postgres_data:

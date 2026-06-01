@@ -1,0 +1,14 @@
+# Mac system files
+.DS_Store
+
+# Docker data (just in case)
+.docker/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
